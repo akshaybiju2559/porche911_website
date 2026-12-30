@@ -1,0 +1,9 @@
+# Large/unused source archives (zip exceeds GitHub's 100 MB file limit)
+Exploded_car_animation_parts_reveal_763744a7_1080p-png-frames.zip
+Exploded_car_animation_parts_reveal_763744a7_1080p-png-frames/
+Exploded_car_animation_parts_reveal_763744a7_1080p.mp4
+images.jpg
+
+# OS / Editor files
+.DS_Store
+Thumbs.db

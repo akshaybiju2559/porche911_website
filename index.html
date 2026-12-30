@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Porsche 911 GT2 RS (991.2) — 700 PS. Built Without Compromise.</title>
+  <meta name="description" content="Porsche 911 GT2 RS (991.2 generation): 700 PS twin-turbo flat-six, rear-wheel drive, 2.8s 0–100 km/h, 340 km/h top speed, and PCCB braking." />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0a0a0a',
+            charcoal: '#121212',
+            graphite: '#18181a',
+            silver: '#a3a8b0',
+            racingRed: '#d5001c',
+            racingRedHover: '#b30017',
+          },
+          fontFamily: {
+            display: ['"Chakra Petch"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Motion (by Framer) UMD build for zero-bundler reliability -->
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+
+  <style>
+    :root {
+      --bg-primary: #0a0a0a;
+      --bg-secondary: #121212;
+      --text-primary: #ffffff;
+      --text-secondary: #a3a8b0;
+      --accent-red: #d5001c;
+    }
+
+    html {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+      scroll-padding-top: 4.5rem;
+    }
+
+    body {
+      overflow-x: clip;
+    }
+
+    .hairline-grid {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+
+    /* Fallback smooth reveal if JS prepares elements */
+    [data-reveal] {
+      will-change: transform, opacity;
+    }
+  </style>
+</head>
+<body id="top" class="bg-obsidian text-white antialiased selection:bg-racingRed selection:text-white">
+
+  <!-- 1. Minimalist Sticky Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3 focus:outline-none">
+        <span class="inline-block w-1.5 h-5 bg-racingRed"></span>
+        <span class="font-display font-bold text-lg sm:text-xl tracking-[0.22em] uppercase text-white">
+          GT2 RS
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7 text-[11px] font-medium tracking-[0.18em] uppercase text-silver">
+        <a href="#overview" class="hover:text-white transition-colors duration-200">Overview</a>
+        <a href="#details" class="hover:text-white transition-colors duration-200">Details</a>
+        <a href="#powertrain" class="hover:text-white transition-colors duration-200">Powertrain</a>
+        <a href="#aerodynamics" class="hover:text-white transition-colors duration-200">Aerodynamics</a>
+        <a href="#chassis" class="hover:text-white transition-colors duration-200">Chassis</a>
+        <a href="#specifications" class="hover:text-white transition-colors duration-200">Specifications</a>
+        <a href="#gallery" class="hover:text-white transition-colors duration-200">Gallery</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#specifications" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 bg-racingRed hover:bg-racingRedHover text-white font-display font-bold text-[11px] tracking-[0.2em] uppercase rounded-none transition-colors duration-200">
+          Configure
+        </a>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          class="lg:hidden inline-flex items-center justify-center p-2 border border-white/15 text-silver hover:text-white hover:border-white/40 rounded-none"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="square" stroke-linejoin="miter" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Scroll Progress Hairline -->
+    <div id="scroll-progress" class="h-[2px] bg-racingRed origin-left" style="transform: scaleX(0);"></div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-charcoal border-t border-white/10">
+      <nav aria-label="Mobile Navigation" class="px-4 py-4 flex flex-col gap-2 text-xs font-medium tracking-[0.18em] uppercase text-silver">
+        <a href="#overview" class="py-2.5 border-b border-white/5 hover:text-white">Overview</a>
+        <a href="#details" class="py-2.5 border-b border-white/5 hover:text-white">Details</a>
+        <a href="#powertrain" class="py-2.5 border-b border-white/5 hover:text-white">Powertrain</a>
+        <a href="#aerodynamics" class="py-2.5 border-b border-white/5 hover:text-white">Aerodynamics</a>
+        <a href="#chassis" class="py-2.5 border-b border-white/5 hover:text-white">Chassis</a>
+        <a href="#specifications" class="py-2.5 border-b border-white/5 hover:text-white">Specifications</a>
+        <a href="#gallery" class="py-2.5 hover:text-white">Gallery</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. SCROLL-DRIVEN HERO SEQUENCE (96 frames from public/images/herosection, no buttons) -->
+    <section
+      id="overview"
+      class="relative h-[420vh] bg-obsidian border-b border-white/10"
+      aria-label="Porsche 911 GT2 RS Exploded Scroll Experience"
+    >
+      <div class="sticky top-16 h-[calc(100vh-4rem)] w-full overflow-hidden bg-obsidian">
+        <!-- Immediate Fallback Frame (prevents any black flash before canvas draws) -->
+        <img
+          id="hero-fallback-img"
+          src="./public/images/herosection/ezgif-frame-001.jpg"
+          alt="Porsche 911 GT2 RS exploded engineering sequence"
+          class="absolute inset-0 w-full h-full object-cover object-center"
+        />
+
+        <!-- High-DPI Canvas for smooth 96-frame scrubbing -->
+        <canvas
+          id="hero-sequence-canvas"
+          class="absolute inset-0 w-full h-full block"
+          aria-hidden="true"
+        ></canvas>
+
+        <!-- Subtle edge vignettes for crisp overlay legibility -->
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/65 via-transparent to-black/75"></div>
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/45 via-transparent to-black/35"></div>
+
+        <!-- Overlay Stage 0: Opening Title (0% – 23%) -->
+        <div
+          id="hero-stage-0"
+          class="pointer-events-none absolute inset-0 flex flex-col items-center justify-between px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-16 sm:pb-20 text-center"
+        >
+          <div>
+            <div class="inline-flex items-center gap-3 mb-4">
+              <span class="inline-block w-8 h-[2px] bg-racingRed"></span>
+              <p class="font-mono text-[11px] sm:text-xs tracking-[0.3em] uppercase text-white/85">
+                991.2 GENERATION
+              </p>
+              <span class="inline-block w-8 h-[2px] bg-racingRed"></span>
+            </div>
+            <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-8xl tracking-[0.06em] uppercase leading-[1.0] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
+              Porsche 911 GT2 RS
+            </h1>
+            <p class="mt-4 text-sm sm:text-lg lg:text-xl text-white/85 max-w-2xl mx-auto leading-relaxed font-light drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+              700 PS. Rear-wheel drive. Built without compromise.
+            </p>
+          </div>
+
+          <div class="flex flex-col items-center gap-2 text-[11px] font-mono tracking-[0.24em] uppercase text-white/80">
+            <span>Scroll to deconstruct</span>
+            <span class="block w-px h-8 bg-gradient-to-b from-racingRed to-transparent"></span>
+          </div>
+        </div>
+
+        <!-- Overlay Stage 1: Aerodynamics & Lightweighting (24% – 49%) -->
+        <div
+          id="hero-stage-1"
+          class="pointer-events-none absolute inset-0 flex items-start justify-start px-6 sm:px-10 lg:px-16 pt-10 sm:pt-14"
+          style="opacity: 0;"
+        >
+          <div class="max-w-md bg-black/55 backdrop-blur-sm border-l-2 border-racingRed p-5 sm:p-7">
+            <p class="font-mono text-[11px] tracking-[0.28em] uppercase text-racingRed mb-2">
+              01 / Aerodynamics &amp; Mass
+            </p>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl tracking-[0.05em] uppercase text-white leading-tight mb-3">
+              Carbon &amp; Airflow
+            </h2>
+            <p class="text-xs sm:text-sm text-silver leading-relaxed font-light">
+              Extensive CFRP hood, front fenders, and mirror caps pair with massive front air intakes, wide rear side scoops, and a fixed rear wing engineered for extreme high-speed downforce.
+            </p>
+          </div>
+        </div>
+
+        <!-- Overlay Stage 2: Twin-Turbo Powertrain (50% – 74%) -->
+        <div
+          id="hero-stage-2"
+          class="pointer-events-none absolute inset-0 flex items-start justify-end px-6 sm:px-10 lg:px-16 pt-10 sm:pt-14"
+          style="opacity: 0;"
+        >
+          <div class="max-w-md bg-black/55 backdrop-blur-sm border-r-2 border-racingRed p-5 sm:p-7 text-right">
+            <p class="font-mono text-[11px] tracking-[0.28em] uppercase text-racingRed mb-2">
+              02 / Powertrain
+            </p>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl tracking-[0.05em] uppercase text-white leading-tight mb-3">
+              3.8L Twin-Turbo Flat-Six
+            </h2>
+            <p class="text-xs sm:text-sm text-silver leading-relaxed font-light mb-4">
+              700 PS (690 hp) at 7,000 rpm and 750 Nm (553 lb-ft) of torque routed purely to the rear wheels via a 7-speed PDK dual-clutch gearbox.
+            </p>
+            <div class="inline-flex items-center gap-4 border-t border-white/15 pt-3 font-mono text-[11px] tracking-[0.16em] uppercase text-white">
+              <span>0–100: 2.8s</span>
+              <span class="text-racingRed">&bull;</span>
+              <span>340 km/h</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overlay Stage 3: Braking & Chassis (75% – 100%) -->
+        <div
+          id="hero-stage-3"
+          class="pointer-events-none absolute inset-0 flex items-end justify-start px-6 sm:px-10 lg:px-16 pb-16 sm:pb-20"
+          style="opacity: 0;"
+        >
+          <div class="max-w-lg bg-black/60 backdrop-blur-sm border-l-2 border-racingRed p-5 sm:p-7">
+            <p class="font-mono text-[11px] tracking-[0.28em] uppercase text-racingRed mb-2">
+              03 / Braking &amp; Chassis
+            </p>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl tracking-[0.05em] uppercase text-white leading-tight mb-3">
+              PCCB. Center-Lock. 1,470 kg.
+            </h2>
+            <p class="text-xs sm:text-sm text-silver leading-relaxed font-light mb-4">
+              410 mm front ceramic discs (6-piston red calipers) and 390 mm rear discs (4-piston), rear-axle steering, and forged 20&Prime; front / 21&Prime; rear center-lock wheels.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 border-t border-white/15 pt-3 font-mono text-[11px] tracking-[0.16em] uppercase text-white">
+              <span>265/35 ZR20</span>
+              <span class="text-racingRed">&bull;</span>
+              <span>325/30 ZR21</span>
+              <span class="text-racingRed">&bull;</span>
+              <span>1,470 kg DIN</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Chapter Progress Indicator (Purely visual, no buttons) -->
+        <div class="pointer-events-none absolute bottom-5 left-1/2 -translate-x-1/2 w-[calc(100%-3rem)] max-w-2xl z-20">
+          <div class="flex items-center justify-between text-[10px] font-mono tracking-[0.2em] uppercase text-white/60 mb-2">
+            <span id="hero-tick-0" class="text-white">00 Overview</span>
+            <span id="hero-tick-1">01 Aero</span>
+            <span id="hero-tick-2">02 Engine</span>
+            <span id="hero-tick-3">03 Chassis</span>
+          </div>
+          <div class="h-[2px] w-full bg-white/15 overflow-hidden">
+            <div id="hero-seq-progress" class="h-full bg-racingRed origin-left" style="transform: scaleX(0);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DEDICATED DETAILS EXPLANATION SECTION (Immediately below Hero) -->
+    <section id="details" class="bg-charcoal py-28 sm:py-36 lg:py-44 border-b border-white/10">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p data-reveal data-delay="0" class="font-mono text-xs tracking-[0.28em] uppercase text-racingRed mb-6">
+          01 / The Philosophy &amp; Details
+        </p>
+
+        <h2 data-reveal data-delay="0.08" class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl tracking-[0.04em] uppercase leading-[1.12] text-white mb-12">
+          Motorsport physics, homologated for the open road.
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 text-silver text-base sm:text-lg leading-relaxed font-light">
+          <p data-reveal data-delay="0.14">
+            The 991.2-generation Porsche 911 GT2 RS is not an exercise in grand touring comfort. Every millimeter of its widened body is sculpted to feed twin variable-turbine turbochargers, evacuate extreme brake heat, and pin the rear tires to the tarmac at speeds exceeding 340 km/h.
+          </p>
+          <p data-reveal data-delay="0.22">
+            By stripping away front-axle drive hardware and replacing steel body panels with carbon fiber reinforced plastic (CFRP) and titanium, Weissach engineers achieved a 1,470 kg DIN curb weight—delivering a power-to-weight ratio of just 2.10 kg per PS.
+          </p>
+        </div>
+
+        <!-- Quick-Stats Strip integrated into Details Chapter -->
+        <div class="mt-20 pt-14 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-8">
+          <div data-reveal data-delay="0" class="border-l-2 border-racingRed/70 pl-5">
+            <p class="font-mono text-3xl sm:text-4xl font-medium text-white tracking-tight">700 PS</p>
+            <p class="font-mono text-xs text-silver mt-1">(690 hp)</p>
+            <p class="mt-3 text-[11px] font-display tracking-[0.2em] uppercase text-silver">Max Power @ 7,000 rpm</p>
+          </div>
+          <div data-reveal data-delay="0.08" class="border-l-2 border-racingRed/70 pl-5">
+            <p class="font-mono text-3xl sm:text-4xl font-medium text-white tracking-tight">2.8 sec</p>
+            <p class="font-mono text-xs text-silver mt-1">2.7s to 60 mph</p>
+            <p class="mt-3 text-[11px] font-display tracking-[0.2em] uppercase text-silver">0–100 km/h Acceleration</p>
+          </div>
+          <div data-reveal data-delay="0.16" class="border-l-2 border-racingRed/70 pl-5">
+            <p class="font-mono text-3xl sm:text-4xl font-medium text-white tracking-tight">340 km/h</p>
+            <p class="font-mono text-xs text-silver mt-1">(211 mph)</p>
+            <p class="mt-3 text-[11px] font-display tracking-[0.2em] uppercase text-silver">Track Top Speed</p>
+          </div>
+          <div data-reveal data-delay="0.24" class="border-l-2 border-racingRed/70 pl-5">
+            <p class="font-mono text-3xl sm:text-4xl font-medium text-white tracking-tight">1,470 kg</p>
+            <p class="font-mono text-xs text-silver mt-1">(3,241 lb)</p>
+            <p class="mt-3 text-[11px] font-display tracking-[0.2em] uppercase text-silver">Curb Weight (DIN)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. APPLE-STYLE SCROLL-LINKED VISUAL CHAPTER -->
+    <section id="showcase-chapter" class="bg-obsidian py-24 sm:py-36 border-b border-white/10 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div data-reveal class="max-w-3xl mb-14">
+          <p class="font-mono text-xs tracking-[0.28em] uppercase text-racingRed mb-4">
+            02 / Close-Up Architecture
+          </p>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-[0.06em] uppercase text-white mb-5">
+            Every component speaks in carbon, ceramic, and forged alloy.
+          </h2>
+          <p class="text-silver text-base sm:text-lg leading-relaxed font-light">
+            Behind the satin-black 20-inch front center-lock wheel sit 410 mm Porsche Ceramic Composite Brake rotors clamped by 6-piston racing-red monobloc calipers—framed by vented CFRP front fender louvers that relieve wheel-arch pressure at high velocity.
+          </p>
+        </div>
+
+        <div id="showcase-media" class="border border-white/10 bg-charcoal">
+          <img
+            src="./assets/gt2rs-detail.jpg"
+            alt="Close-up of white Porsche 911 GT2 RS dark center-lock wheel, ceramic rotor, red caliper, and carbon fiber fender louvers"
+            class="w-full h-auto block object-cover aspect-video"
+            width="1920"
+            height="1080"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. POWERTRAIN & MECHANICAL HEART -->
+    <section id="powertrain" class="bg-charcoal py-28 sm:py-36 border-b border-white/10 hairline-grid">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-start">
+          <div class="lg:col-span-5 lg:sticky lg:top-28" data-reveal>
+            <p class="font-mono text-xs tracking-[0.28em] uppercase text-racingRed mb-4">
+              03 / Powertrain
+            </p>
+            <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-[0.06em] uppercase text-white mb-6">
+              700 PS Twin-Turbo Boxer
+            </h2>
+            <p class="text-silver text-base sm:text-lg leading-relaxed font-light mb-6">
+              Derived from the 911 Turbo S unit and extensively reworked for sustained circuit abuse, the 3.8-liter twin-turbocharged flat-six employs larger variable turbine geometry (VTG) turbochargers and an auxiliary water-spray cooling system that mists the charge-air coolers under full load.
+            </p>
+            <p class="text-silver text-base leading-relaxed font-light">
+              All 750 Nm of torque are routed exclusively to the rear wheels via a specially calibrated 7-speed PDK dual-clutch transmission with paddle-shift immediacy.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 space-y-6">
+            <article data-reveal data-delay="0" class="bg-obsidian border border-white/10 p-8 sm:p-10">
+              <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-racingRed mb-2">Engine Architecture</p>
+              <h3 class="font-display font-bold text-2xl tracking-[0.05em] uppercase text-white mb-3">
+                3.8-Liter Twin-Turbo Flat-Six
+              </h3>
+              <p class="text-silver leading-relaxed font-light">
+                Water-cooled boxer six-cylinder with twin VTG turbochargers, forged pistons, and titanium intake valves for relentless high-RPM breathing.
+              </p>
+            </article>
+
+            <article data-reveal data-delay="0.08" class="bg-obsidian border border-white/10 p-8 sm:p-10">
+              <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-racingRed mb-2">Output &amp; Torque</p>
+              <h3 class="font-display font-bold text-2xl tracking-[0.05em] uppercase text-white mb-3">
+                700 PS (690 hp) @ 7,000 rpm
+              </h3>
+              <p class="text-silver leading-relaxed font-light">
+                Produces 750 Nm (553 lb-ft) of torque, delivering instantaneous mid-range thrust and uninterrupted pull to the redline.
+              </p>
+            </article>
+
+            <article data-reveal data-delay="0.16" class="bg-obsidian border border-white/10 p-8 sm:p-10">
+              <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-racingRed mb-2">Transmission &amp; Drivetrain</p>
+              <h3 class="font-display font-bold text-2xl tracking-[0.05em] uppercase text-white mb-3">
+                7-Speed PDK &bull; Rear-Wheel Drive
+              </h3>
+              <p class="text-silver leading-relaxed font-light">
+                Motorsport-tuned dual-clutch gearbox with uninterrupted traction and pure rear-wheel drive dynamics.
+              </p>
+            </article>
+
+            <article data-reveal data-delay="0.24" class="bg-obsidian border border-white/10 p-8 sm:p-10">
+              <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-racingRed mb-2">Benchmark Acceleration</p>
+              <h3 class="font-display font-bold text-2xl tracking-[0.05em] uppercase text-white mb-3">
+                0–100 km/h in 2.8 Seconds
+              </h3>
+              <p class="text-silver leading-relaxed font-light">
+                Reaches 97 km/h (60 mph) in 2.7 seconds and 100 km/h in 2.8 seconds on its way to a 340 km/h (211 mph) top speed.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. AERODYNAMICS & LIGHTWEIGHTING -->
+    <section id="aerodynamics" class="bg-obsidian py-28 sm:py-36 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div data-reveal class="max-w-3xl mb-16">
+          <p class="font-mono text-xs tracking-[0.28em] uppercase text-racingRed mb-4">
+            04 / Aerodynamics &amp; Mass
+          </p>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-[0.06em] uppercase text-white mb-5">
+            Sculpted by Downforce
+          </h2>
+          <p class="text-silver text-base sm:text-lg leading-relaxed font-light">
+            Every intake, vent, and carbon-fiber wing element works in concert to balance front-to-rear aerodynamic load while shedding every unnecessary gram.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 border border-white/10">
+          <article data-reveal data-delay="0" class="bg-charcoal p-8 sm:p-9 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-mono text-xs tracking-[0.2em] text-silver">01</span>
+                <span class="w-6 h-[2px] bg-racingRed"></span>
+              </div>
+              <h3 class="font-display font-bold text-lg tracking-[0.06em] uppercase text-white mb-4">
+                Front Air Intakes &amp; NACA Ducts
+              </h3>
+              <p class="text-sm text-silver leading-relaxed font-light">
+                Massive front apron intakes feed cooling air to the radiators and brakes, while twin CFRP hood NACA ducts channel fresh air directly to the front brake assemblies.
+              </p>
+            </div>
+          </article>
+
+          <article data-reveal data-delay="0.08" class="bg-charcoal p-8 sm:p-9 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-mono text-xs tracking-[0.2em] text-silver">02</span>
+                <span class="w-6 h-[2px] bg-racingRed"></span>
+              </div>
+              <h3 class="font-display font-bold text-lg tracking-[0.06em] uppercase text-white mb-4">
+                Wide Rear Fenders &amp; Side Scoops
+              </h3>
+              <p class="text-sm text-silver leading-relaxed font-light">
+                Flared rear bodywork houses deep carbon air scoops that force-feed the intercoolers and twin turbochargers under sustained track loads.
+              </p>
+            </div>
+          </article>
+
+          <article data-reveal data-delay="0.16" class="bg-charcoal p-8 sm:p-9 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-mono text-xs tracking-[0.2em] text-silver">03</span>
+                <span class="w-6 h-[2px] bg-racingRed"></span>
+              </div>
+              <h3 class="font-display font-bold text-lg tracking-[0.06em] uppercase text-white mb-4">
+                Fixed Carbon Rear Wing
+              </h3>
+              <p class="text-sm text-silver leading-relaxed font-light">
+                A towering, swan-neck-inspired fixed rear wing generates substantial rear-axle downforce to keep 700 PS planted through high-speed sweepers.
+              </p>
+            </div>
+          </article>
+
+          <article data-reveal data-delay="0.24" class="bg-charcoal p-8 sm:p-9 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-mono text-xs tracking-[0.2em] text-silver">04</span>
+                <span class="w-6 h-[2px] bg-racingRed"></span>
+              </div>
+              <h3 class="font-display font-bold text-lg tracking-[0.06em] uppercase text-white mb-4">
+                CFRP &amp; Titanium Construction
+              </h3>
+              <p class="text-sm text-silver leading-relaxed font-light">
+                CFRP hood, front fenders, side panels, and wing mirrors pair with ultra-light titanium rear exhaust silencers for an unmistakable motorsport note.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CHASSIS, BRAKING & GRIP -->
+    <section id="chassis" class="bg-charcoal py-28 sm:py-36 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div data-reveal class="max-w-3xl mb-16">
+          <p class="font-mono text-xs tracking-[0.28em] uppercase text-racingRed mb-4">
+            05 / Chassis &amp; Stopping Power
+          </p>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-[0.06em] uppercase text-white mb-5">
+            Precision Under Extreme Load
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article data-reveal data-delay="0" class="bg-obsidian border border-white/10 p-8 sm:p-10 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-mono text-xs tracking-[0.2em] text-silver">01</span>
+                <span class="w-8 h-[2px] bg-racingRed"></span>
+              </div>
+              <h3 class="font-display font-bold text-xl tracking-[0.06em] uppercase text-white mb-4">
+                PCCB Braking System
+              </h3>
+              <p class="text-sm text-silver leading-relaxed font-light">
+                Standard Porsche Ceramic Composite Brakes feature 410 mm front discs with 6-piston calipers and 390 mm rear discs with 4-piston calipers—finished in high-contrast racing red.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-white/10 font-mono text-[11px] tracking-[0.16em] uppercase text-white">
+              410 mm Front / 390 mm Rear
+            </div>
+          </article>
+
+          <article data-reveal data-delay="0.1" class="bg-obsidian border border-white/10 p-8 sm:p-10 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-mono text-xs tracking-[0.2em] text-silver">02</span>
+                <span class="w-8 h-[2px] bg-racingRed"></span>
+              </div>
+              <h3 class="font-display font-bold text-xl tracking-[0.06em] uppercase text-white mb-4">
+                Rear-Axle Steering
+              </h3>
+              <p class="text-sm text-silver leading-relaxed font-light">
+                Active rear-axle steering turns the rear wheels opposite to the front at low speeds for sharper apex entry, and in phase at high speeds for unwavering stability.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-white/10 font-mono text-[11px] tracking-[0.16em] uppercase text-white">
+              Active Kinematics
+            </div>
+          </article>
+
+          <article data-reveal data-delay="0.2" class="bg-obsidian border border-white/10 p-8 sm:p-10 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-mono text-xs tracking-[0.2em] text-silver">03</span>
+                <span class="w-8 h-[2px] bg-racingRed"></span>
+              </div>
+              <h3 class="font-display font-bold text-xl tracking-[0.06em] uppercase text-white mb-4">
+                Center-Lock Forged Wheels
+              </h3>
+              <p class="text-sm text-silver leading-relaxed font-light">
+                Dark satin center-lock forged wheels reduce unsprung rotational mass, shod in 20-inch front (265/35 ZR20) and 21-inch rear (325/30 ZR21) ultra-high-performance tires.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-white/10 font-mono text-[11px] tracking-[0.16em] uppercase text-white">
+              265/35 ZR20 &amp; 325/30 ZR21
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FULL TECHNICAL SPECIFICATIONS TABLE -->
+    <section id="specifications" class="bg-obsidian py-28 sm:py-36 border-b border-white/10">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div data-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
+          <div>
+            <p class="font-mono text-xs tracking-[0.28em] uppercase text-racingRed mb-3">
+              06 / Technical Data
+            </p>
+            <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-[0.06em] uppercase text-white">
+              Full Specifications
+            </h2>
+          </div>
+          <p class="font-mono text-xs tracking-[0.18em] uppercase text-silver">
+            991.2 Homologation Metrics
+          </p>
+        </div>
+
+        <div class="border-t border-b border-white/15 bg-charcoal/50">
+          <table class="w-full text-left border-collapse">
+            <caption class="sr-only">Porsche 911 GT2 RS (991.2) Full Technical Specifications</caption>
+            <tbody class="divide-y divide-white/10 text-sm sm:text-base">
+              <tr data-reveal data-delay="0.02" class="hover:bg-white/[0.02] transition-colors">
+                <th scope="row" class="py-4 px-4 sm:px-6 font-display font-semibold tracking-[0.12em] uppercase text-xs sm:text-sm text-silver w-1/2">Model</th>
+                <td class="py-4 px-4 sm:px-6 font-mono text-white">Porsche 911 GT2 RS (991.2)</td>
+              </tr>
+              <tr data-reveal data-delay="0.04" class="hover:bg-white/[0.02] transition-colors">
+                <th scope="row" class="py-4 px-4 sm:px-6 font-display font-semibold tracking-[0.12em] uppercase text-xs sm:text-sm text-silver">Engine</th>
+                <td class="py-4 px-4 sm:px-6 font-mono text-white">3.8L Twin-Turbo Flat-Six</td>
+              </tr>
+              <tr data-reveal data-delay="0.06" class="hover:bg-white/[0.02] transition-colors">
+                <th scope="row" class="py-4 px-4 sm:px-6 font-display font-semibold tracking-[0.12em] uppercase text-xs sm:text-sm text-silver">Horsepower</th>
+                <td class="py-4 px-4 sm:px-6 font-mono text-white">700 PS (690 hp) @ 7,000 rpm</td>
+              </tr>
+              <tr data-reveal data-delay="0.08" class="hover:bg-white/[0.02] transition-colors">
+                <th scope="row" class="py-4 px-4 sm:px-6 font-display font-semibold tracking-[0.12em] uppercase text-xs sm:text-sm text-silver">Torque</th>
+                <td class="py-4 px-4 sm:px-6 font-mono text-white">750 Nm (553 lb-ft)</td>
+              </tr>
+              <tr data-reveal data-delay="0.10" class="hover:bg-white/[0.02] transition-colors">
+                <th scope="row" class="py-4 px-4 sm:px-6 font-display font-semibold tracking-[0.12em] uppercase text-xs sm:text-sm text-silver">Transmission</th>
+                <td class="py-4 px-4 sm:px-6 font-mono text-white">7-speed PDK Dual-Clutch</td>
+              </tr>
+              <tr data-reveal data-delay="0.12" class="hover:bg-white/[0.02] transition-colors">
+                <th scope="row" class="py-4 px-4 sm:px-6 font-display font-semibold tracking-[0.12em] uppercase text-xs sm:text-sm text-silver">Drivetrain</th>
+                <td class="py-4 px-4 sm:px-6 font-mono text-white">Rear-Wheel Drive (RWD)</td>
+              </tr>
+              <tr data-reveal data-delay="0.14" class="hover:bg-white/[0.02] transition-colors">
+                <th scope="row" class="py-4 px-4 sm:px-6 font-display font-semibold tracking-[0.12em] uppercase text-xs sm:text-sm text-silver">0–100 km/h (0–62 mph)</th>
+                <td class="py-4 px-4 sm:px-6 font-mono text-white">2.8 seconds</td>
+              </tr>
+              <tr data-reveal data-delay="0.16" class="hover:bg-white/[0.02] transition-colors">
+                <th scope="row" class="py-4 px-4 sm:px-6 font-display font-semibold tracking-[0.12em] uppercase text-xs sm:text-sm text-silver">0–97 km/h (0–60 mph)</th>
+                <td class="py-4 px-4 sm:px-6 font-mono text-white">2.7 seconds</td>
+              </tr>
+              <tr data-reveal data-delay="0.18" class="hover:bg-white/[0.02] transition-colors">
+                <th scope="row" class="py-4 px-4 sm:px-6 font-display font-semibold tracking-[0.12em] uppercase text-xs sm:text-sm text-silver">Top Speed</th>
+                <td class="py-4 px-4 sm:px-6 font-mono text-white">340 km/h (211 mph)</td>
+              </tr>
+              <tr data-reveal data-delay="0.20" class="hover:bg-white/[0.02] transition-colors">
+                <th scope="row" class="py-4 px-4 sm:px-6 font-display font-semibold tracking-[0.12em] uppercase text-xs sm:text-sm text-silver">Curb Weight</th>
+                <td class="py-4 px-4 sm:px-6 font-mono text-white">1,470 kg (3,241 lb) DIN</td>
+              </tr>
+              <tr data-reveal data-delay="0.22" class="hover:bg-white/[0.02] transition-colors">
+                <th scope="row" class="py-4 px-4 sm:px-6 font-display font-semibold tracking-[0.12em] uppercase text-xs sm:text-sm text-silver">Front Brakes</th>
+                <td class="py-4 px-4 sm:px-6 font-mono text-white">410 mm PCCB, 6-piston calipers</td>
+              </tr>
+              <tr data-reveal data-delay="0.24" class="hover:bg-white/[0.02] transition-colors">
+                <th scope="row" class="py-4 px-4 sm:px-6 font-display font-semibold tracking-[0.12em] uppercase text-xs sm:text-sm text-silver">Rear Brakes</th>
+                <td class="py-4 px-4 sm:px-6 font-mono text-white">390 mm PCCB, 4-piston calipers</td>
+              </tr>
+              <tr data-reveal data-delay="0.26" class="hover:bg-white/[0.02] transition-colors">
+                <th scope="row" class="py-4 px-4 sm:px-6 font-display font-semibold tracking-[0.12em] uppercase text-xs sm:text-sm text-silver">Front Wheels/Tires</th>
+                <td class="py-4 px-4 sm:px-6 font-mono text-white">20-inch (265/35 ZR20)</td>
+              </tr>
+              <tr data-reveal data-delay="0.28" class="hover:bg-white/[0.02] transition-colors">
+                <th scope="row" class="py-4 px-4 sm:px-6 font-display font-semibold tracking-[0.12em] uppercase text-xs sm:text-sm text-silver">Rear Wheels/Tires</th>
+                <td class="py-4 px-4 sm:px-6 font-mono text-white">21-inch (325/30 ZR21)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. VISUAL DETAILS & TRIM GALLERY -->
+    <section id="gallery" class="bg-charcoal py-28 sm:py-36 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div data-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-obsidian border border-white/10">
+          <div class="lg:col-span-7">
+            <img
+              src="./assets/gt2rs-detail.jpg"
+              alt="White Porsche 911 GT2 RS center-lock wheel, carbon fiber accents, and red brake calipers"
+              class="w-full h-auto block object-cover aspect-video"
+              width="1920"
+              height="1080"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="lg:col-span-5 p-8 sm:p-10 lg:pr-12">
+            <p class="font-mono text-xs tracking-[0.26em] uppercase text-racingRed mb-3">
+              07 / Featured Specification
+            </p>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl tracking-[0.06em] uppercase text-white mb-5">
+              Pure Contrast Trim
+            </h2>
+            <p class="text-sm sm:text-base text-silver leading-relaxed font-light mb-8">
+              Defined by stark motorsport contrast: a crisp white exterior finish paired with satin-black forged center-lock wheels, exposed carbon fiber aerodynamic accents, and signature racing-red PCCB brake calipers.
+            </p>
+
+            <ul class="space-y-3 text-xs font-mono tracking-[0.14em] uppercase text-white border-t border-white/10 pt-6">
+              <li class="flex items-center gap-3">
+                <span class="w-2 h-2 bg-white inline-block"></span>
+                <span>White Exterior Finish</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-2 h-2 bg-zinc-700 border border-white/30 inline-block"></span>
+                <span>Dark Center-Lock Wheels</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-2 h-2 bg-zinc-800 border border-white/30 inline-block"></span>
+                <span>Exposed Carbon Accents</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-2 h-2 bg-racingRed inline-block"></span>
+                <span>Signature Red Brake Calipers</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CLOSING EDITORIAL STATEMENT -->
+    <section class="bg-obsidian py-28 sm:py-36 border-b border-white/10 text-center">
+      <div data-reveal class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="font-mono text-xs tracking-[0.3em] uppercase text-racingRed mb-5">
+          991.2 GT2 RS
+        </p>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl tracking-[0.06em] uppercase text-white leading-[1.1] mb-6">
+          Pure. Unfiltered. Unapologetic.
+        </h2>
+        <p class="text-silver text-base sm:text-lg font-light max-w-xl mx-auto">
+          700 PS channeled through the rear wheels alone—an enduring benchmark of analog-era fury and modern aerodynamic science.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. Minimalist Dark Footer -->
+  <footer class="bg-obsidian py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="inline-block w-1.5 h-4 bg-racingRed"></span>
+        <span class="font-display font-bold text-sm tracking-[0.22em] uppercase text-white">GT2 RS</span>
+        <span class="text-xs text-silver ml-2">&copy; 2026 Porsche 911 GT2 RS (991.2) Showcase. All rights reserved.</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 text-xs font-mono tracking-[0.16em] uppercase text-silver">
+        <a href="#overview" class="hover:text-white transition-colors">Overview</a>
+        <a href="#details" class="hover:text-white transition-colors">Details</a>
+        <a href="#powertrain" class="hover:text-white transition-colors">Powertrain</a>
+        <a href="#specifications" class="hover:text-white transition-colors">Specifications</a>
+        <a href="#top" class="text-white border border-white/20 px-3.5 py-1.5 hover:border-racingRed hover:text-racingRed transition-colors">
+          Back to Top &uarr;
+        </a>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-white/10 text-center">
+      <p class="font-mono text-xs tracking-[0.18em] uppercase text-silver">
+        This Website was Developed by <span class="text-white font-medium">Akshay Biju</span>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const APPLE_EASE = [0.22, 1, 0.36, 1];
+      const hasMotion = typeof window.Motion !== 'undefined';
+
+      // Mobile navigation toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          const expanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+          mobileBtn.setAttribute('aria-expanded', String(!expanded));
+          mobileMenu.classList.toggle('hidden');
+        });
+      }
+
+      // Smooth anchor scrolling
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          if (!href || href === '#') return;
+          const target = document.querySelector(href);
+          if (!target) return;
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+            mobileMenu.classList.add('hidden');
+            if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+
+      // Helper for WAAPI fallback if Motion CDN is offline
+      function animateElement(el, keyframes, durationSec, delaySec) {
+        if (hasMotion && window.Motion.animate) {
+          window.Motion.animate(el, keyframes, {
+            duration: durationSec,
+            delay: delaySec,
+            ease: APPLE_EASE,
+          });
+        } else {
+          el.animate(
+            [
+              { opacity: keyframes.opacity[0], transform: `translateY(${keyframes.y[0]}px)` },
+              { opacity: keyframes.opacity[1], transform: `translateY(${keyframes.y[1]}px)` },
+            ],
+            {
+              duration: durationSec * 1000,
+              delay: delaySec * 1000,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              fill: 'forwards',
+            }
+          );
+        }
+      }
+
+      // 1. Scroll-Driven 96-Frame Hero Image Sequence
+      const TOTAL_FRAMES = 96;
+      const FRAME_DIR = './public/images/herosection/ezgif-frame-';
+      const canvas = document.getElementById('hero-sequence-canvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+      const fallbackImg = document.getElementById('hero-fallback-img');
+      const heroSection = document.getElementById('overview');
+      const heroSeqProgress = document.getElementById('hero-seq-progress');
+
+      const heroStages = [
+        { el: document.getElementById('hero-stage-0'), start: -0.05, inEnd: 0.02, outStart: 0.17, end: 0.24 },
+        { el: document.getElementById('hero-stage-1'), start: 0.23, inEnd: 0.30, outStart: 0.42, end: 0.49 },
+        { el: document.getElementById('hero-stage-2'), start: 0.49, inEnd: 0.56, outStart: 0.67, end: 0.74 },
+        { el: document.getElementById('hero-stage-3'), start: 0.74, inEnd: 0.81, outStart: 0.96, end: 1.05 },
+      ];
+      const heroTicks = [
+        document.getElementById('hero-tick-0'),
+        document.getElementById('hero-tick-1'),
+        document.getElementById('hero-tick-2'),
+        document.getElementById('hero-tick-3'),
+      ];
+
+      const frames = new Array(TOTAL_FRAMES);
+      const frameLoaded = new Array(TOTAL_FRAMES).fill(false);
+      let currentProgress = 0;
+      let targetProgress = 0;
+      let lastDrawnIndex = -1;
+
+      function framePath(index) {
+        const num = String(index + 1).padStart(3, '0');
+        return `${FRAME_DIR}${num}.jpg`;
+      }
+
+      function resizeCanvas() {
+        if (!canvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        if (w === 0 || h === 0) return;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        if (ctx) {
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        lastDrawnIndex = -1;
+        drawNearestFrame(Math.round(currentProgress * (TOTAL_FRAMES - 1)));
+      }
+
+      function drawCover(img) {
+        if (!ctx || !canvas) return;
+        const cw = canvas.clientWidth;
+        const ch = canvas.clientHeight;
+        const iw = img.naturalWidth || img.width;
+        const ih = img.naturalHeight || img.height;
+        if (!iw || !ih || !cw || !ch) return;
+
+        const imgRatio = iw / ih;
+        const canvasRatio = cw / ch;
+        let dw, dh, dx, dy;
+        if (canvasRatio > imgRatio) {
+          dw = cw;
+          dh = cw / imgRatio;
+          dx = 0;
+          dy = (ch - dh) / 2;
+        } else {
+          dh = ch;
+          dw = ch * imgRatio;
+          dx = (cw - dw) / 2;
+          dy = 0;
+        }
+        ctx.clearRect(0, 0, cw, ch);
+        ctx.drawImage(img, dx, dy, dw, dh);
+      }
+
+      function findNearestLoaded(index) {
+        if (frameLoaded[index]) return index;
+        for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
+          const prev = index - offset;
+          if (prev >= 0 && frameLoaded[prev]) return prev;
+          const next = index + offset;
+          if (next < TOTAL_FRAMES && frameLoaded[next]) return next;
+        }
+        return -1;
+      }
+
+      function drawNearestFrame(targetIndex) {
+        const clamped = Math.max(0, Math.min(TOTAL_FRAMES - 1, targetIndex));
+        const nearest = findNearestLoaded(clamped);
+        if (nearest === -1 || nearest === lastDrawnIndex) return;
+        drawCover(frames[nearest]);
+        lastDrawnIndex = nearest;
+        if (fallbackImg && fallbackImg.style.opacity !== '0') {
+          fallbackImg.style.opacity = '0';
+        }
+      }
+
+      function loadFrame(index, onLoad) {
+        if (frames[index]) return;
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => {
+          frameLoaded[index] = true;
+          if (onLoad) onLoad();
+          const activeIdx = Math.round(currentProgress * (TOTAL_FRAMES - 1));
+          if (Math.abs(index - activeIdx) <= 2 || lastDrawnIndex === -1) {
+            drawNearestFrame(activeIdx);
+          }
+        };
+        img.src = framePath(index);
+        frames[index] = img;
+      }
+
+      // Progressive preloading: Frame 1 first -> every 4th frame -> remaining frames
+      if (canvas) {
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        loadFrame(0, () => {
+          for (let i = 4; i < TOTAL_FRAMES; i += 4) loadFrame(i);
+          for (let i = 1; i < TOTAL_FRAMES; i++) {
+            if (i % 4 !== 0) loadFrame(i);
+          }
+        });
+      }
+
+      function smoothStageValue(p, start, inEnd, outStart, end) {
+        if (p <= start || p >= end) return { opacity: 0, y: p <= start ? 28 : -28 };
+        if (p < inEnd) {
+          const t = (p - start) / (inEnd - start);
+          const ease = 1 - Math.pow(1 - t, 3);
+          return { opacity: ease, y: (1 - ease) * 28 };
+        }
+        if (p > outStart) {
+          const t = (p - outStart) / (end - outStart);
+          const ease = t * t * t;
+          return { opacity: 1 - ease, y: -ease * 28 };
+        }
+        return { opacity: 1, y: 0 };
+      }
+
+      function updateHeroOverlays(p) {
+        if (heroSeqProgress) {
+          heroSeqProgress.style.transform = `scaleX(${p})`;
+        }
+
+        let activeTick = 0;
+        if (p >= 0.74) activeTick = 3;
+        else if (p >= 0.49) activeTick = 2;
+        else if (p >= 0.23) activeTick = 1;
+
+        heroTicks.forEach((tick, i) => {
+          if (!tick) return;
+          if (i === activeTick) {
+            tick.classList.add('text-white');
+            tick.classList.remove('text-white/50');
+          } else {
+            tick.classList.remove('text-white');
+            tick.classList.add('text-white/50');
+          }
+        });
+
+        heroStages.forEach((stage) => {
+          if (!stage.el) return;
+          const { opacity, y } = smoothStageValue(p, stage.start, stage.inEnd, stage.outStart, stage.end);
+          stage.el.style.opacity = String(opacity);
+          stage.el.style.transform = `translate3d(0, ${y}px, 0)`;
+        });
+      }
+
+      // 2. Scroll-triggered reveals for every text & section below hero
+      const revealEls = document.querySelectorAll('[data-reveal]');
+      revealEls.forEach((el) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(32px)';
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const delay = parseFloat(el.dataset.delay || '0');
+            animateElement(el, { opacity: [0, 1], y: [32, 0] }, 0.85, delay);
+            observer.unobserve(el);
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+
+      // 3. Global Scroll Loop (smoothly interpolates hero frame & overlays)
+      const progressBar = document.getElementById('scroll-progress');
+      const showcaseSection = document.getElementById('showcase-chapter');
+      const showcaseMedia = document.getElementById('showcase-media');
+
+      function computeTargetScroll() {
+        const scrollTop = window.scrollY || window.pageYOffset;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const globalProgress = Math.min(1, Math.max(0, scrollTop / maxScroll));
+
+        if (progressBar) {
+          progressBar.style.transform = `scaleX(${globalProgress})`;
+        }
+
+        if (heroSection) {
+          const rect = heroSection.getBoundingClientRect();
+          const stickyOffset = 64; // header height (h-16)
+          const scrollable = Math.max(1, heroSection.offsetHeight - (window.innerHeight - stickyOffset));
+          targetProgress = Math.min(1, Math.max(0, (stickyOffset - rect.top) / scrollable));
+        }
+
+        if (showcaseSection && showcaseMedia) {
+          const rect = showcaseSection.getBoundingClientRect();
+          const vh = window.innerHeight || 1;
+          const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height)));
+          const scale = 0.92 + progress * 0.1;
+          showcaseMedia.style.transform = `scale(${scale})`;
+        }
+      }
+
+      function tick() {
+        // Weighted Apple-style smoothing toward target scroll progress
+        const diff = targetProgress - currentProgress;
+        if (Math.abs(diff) > 0.0005) {
+          currentProgress += diff * 0.12;
+        } else {
+          currentProgress = targetProgress;
+        }
+
+        const frameIdx = Math.round(currentProgress * (TOTAL_FRAMES - 1));
+        drawNearestFrame(frameIdx);
+        updateHeroOverlays(currentProgress);
+
+        window.requestAnimationFrame(tick);
+      }
+
+      window.addEventListener('scroll', computeTargetScroll, { passive: true });
+      computeTargetScroll();
+      currentProgress = targetProgress;
+      updateHeroOverlays(currentProgress);
+      window.requestAnimationFrame(tick);
+    });
+  </script>
+</body>
+</html>
